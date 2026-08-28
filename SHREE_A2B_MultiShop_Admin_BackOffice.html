@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SHREE A2B • User + Admin + Back Office</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Poppins,sans-serif}
+body{background:#f4f7fb;color:#172033;overflow-x:hidden}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{min-height:100vh}
+.topbar{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #e8edf3;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:48px;height:48px;border-radius:14px;object-fit:contain;box-shadow:0 4px 14px #0001}.brand b{font-size:20px}.brand small{display:block;color:#7a8494;font-size:10px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}.top-actions button{padding:10px 14px;border-radius:11px;background:#f1f4f8;font-weight:700;font-size:12px}.top-actions .active{background:#ff6500;color:#fff}
+.page{max-width:1450px;margin:auto;padding:16px}
+.panel{display:none}.panel.active{display:block}
+.hero{min-height:260px;border-radius:25px;padding:38px;color:#fff;background:linear-gradient(100deg,#000b,#0003),url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1600&auto=format&fit=crop') center/cover;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.1}.hero p{margin:10px 0;color:#f3f4f6;font-size:14px}.offer{width:max-content;background:#ff6500;padding:10px 15px;border-radius:11px;font-weight:800;font-size:12px}
+.categories{display:flex;gap:9px;overflow:auto;padding:17px 0 8px}.categories button{flex:0 0 auto;padding:12px 18px;border-radius:13px;background:#fff;border:1px solid #e5eaf0;font-weight:800}.categories .active{background:#ff6500;color:#fff}
+.section-title{margin:15px 0;font-size:25px}.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e9edf2;border-radius:18px;overflow:hidden;box-shadow:0 5px 18px #1720330b;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #17203318}
+.card-img{height:145px;background:#f5f7f9;position:relative;overflow:hidden}.card-img img{width:100%;height:100%;object-fit:cover;transition:.3s}.card:hover img{transform:scale(1.04)}
+.badge{position:absolute;left:9px;top:9px;background:#fff;padding:4px 7px;border-radius:7px;color:#ff5c00;font-size:9px;font-weight:800;box-shadow:0 3px 10px #0002}
+.card-body{padding:12px}.card-body h3{font-size:15px}.desc{font-size:10px;color:#7b8491;margin-top:3px}.bottom{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.price{font-size:19px;color:#f45100;font-weight:800}.add{background:linear-gradient(135deg,#ff9500,#ff3d00);color:#fff;padding:8px 12px;border-radius:9px;font-size:11px;font-weight:800}
+.shop-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}.shop{background:#fff;border:1px solid #e7ebf0;border-radius:16px;padding:15px;display:flex;align-items:center;gap:12px}.shop-logo{width:55px;height:55px;border-radius:13px;object-fit:cover;background:#f1f3f5}.shop h3{font-size:14px}.shop p{font-size:10px;color:#7b8491;margin-top:3px}.shop button{margin-top:7px;padding:6px 9px;border-radius:8px;background:#ff6500;color:#fff;font-size:10px;font-weight:700}
+.cart{position:fixed;right:-430px;top:0;width:410px;max-width:100%;height:100vh;background:#fff;z-index:100;box-shadow:-12px 0 35px #0002;padding:18px;overflow:auto;transition:.3s}.cart.open{right:0}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding-bottom:12px}.close{background:#111827;color:#fff;width:35px;height:35px;border-radius:9px}.cart-item{display:flex;justify-content:space-between;gap:8px;padding:13px 0;border-bottom:1px solid #eee}.cart-item b{font-size:12px}.qty{display:flex;gap:5px;align-items:center}.qty button{width:27px;height:27px;border-radius:7px;background:#edf0f4}.bill{margin-top:15px;background:#f7f9fb;border-radius:14px;padding:14px}.bill div{display:flex;justify-content:space-between;margin:7px 0;font-size:12px}.total{border-top:1px dashed #ccc;padding-top:10px;font-weight:800;color:#f45100}.form{margin-top:15px}.form input,.form textarea,.form select{width:100%;padding:11px;border:1px solid #dfe5eb;border-radius:10px;margin:6px 0 10px;outline:0}.checkout{width:100%;padding:13px;background:#16a34a;color:#fff;border-radius:10px;font-weight:800}
+.overlay{position:fixed;inset:0;background:#11182766;z-index:90;display:none}.overlay.show{display:block}
+
+/* Admin / Back office */
+.admin-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat{background:#fff;border:1px solid #e7ebf0;border-radius:16px;padding:17px}.stat span{font-size:11px;color:#7b8491}.stat strong{display:block;font-size:25px;margin-top:4px}
+.toolbar{background:#fff;border:1px solid #e7ebf0;border-radius:16px;padding:14px;margin:16px 0;display:flex;gap:9px;flex-wrap:wrap}.toolbar input,.toolbar select{padding:10px;border:1px solid #dfe5eb;border-radius:9px;flex:1;min-width:160px}.primary{background:#ff6500;color:#fff;padding:10px 14px;border-radius:9px;font-weight:800}
+.table-wrap{overflow:auto;background:#fff;border:1px solid #e7ebf0;border-radius:16px}.table{width:100%;border-collapse:collapse;min-width:760px}.table th,.table td{text-align:left;padding:12px;border-bottom:1px solid #edf0f3;font-size:11px}.table th{background:#f7f9fb;font-size:10px}.status{padding:5px 8px;border-radius:7px;font-size:9px;font-weight:800;background:#eafaf0;color:#16833f}.status.pending{background:#fff5dd;color:#a56800}.status.cancel{background:#ffe9e9;color:#c52222}
+.admin-section{background:#fff;border:1px solid #e7ebf0;border-radius:16px;padding:17px;margin-top:16px}.admin-section h2{font-size:18px;margin-bottom:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:15px}.mini-list{display:grid;gap:9px}.mini{padding:11px;background:#f7f9fb;border-radius:10px;font-size:11px;display:flex;justify-content:space-between}
+.modal{position:fixed;inset:0;background:#11182777;z-index:200;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modal-box{width:520px;max-width:100%;background:#fff;border-radius:18px;padding:18px}.modal-head{display:flex;justify-content:space-between;margin-bottom:10px}.modal-box input,.modal-box select{width:100%;padding:10px;margin:5px 0 10px;border:1px solid #dfe5eb;border-radius:9px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 16px;border-radius:10px;font-size:11px;opacity:0;pointer-events:none;transition:.25s;z-index:300}.toast.show{opacity:1;transform:translate(-50%,0)}
+.note{font-size:10px;color:#7b8491;margin-top:8px}
+@media(max-width:800px){.topbar{align-items:flex-start}.top-actions button{padding:8px 10px}.page{padding:9px}.hero{min-height:245px;padding:25px 20px;border-radius:20px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card-img{height:115px}.card-body{padding:10px}.price{font-size:16px}.add{padding:7px 9px}.admin-grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.cart{width:100%}}
+@media(max-width:430px){.brand b{font-size:16px}.brand img{width:42px;height:42px}.top-actions{width:100%}.topbar{flex-wrap:wrap}.products{grid-template-columns:1fr 1fr}.hero h1{font-size:29px}.shop-list{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand">
+    <img src="https://i.pinimg.com/736x/b9/38/82/b938824b3c9a15c177edeabe0518a4cd.jpg" alt="logo">
+    <div><b>SHREE A2B</b><small>Multi Shop • Food • Grocery • Pharmacy • Sweet</small></div>
+  </div>
+  <div class="top-actions">
+    <button id="userBtn" class="active" onclick="switchPanel('user')">🛍 User</button>
+    <button id="adminBtn" onclick="switchPanel('admin')">⚙ Admin</button>
+    <button id="officeBtn" onclick="switchPanel('office')">📊 Back Office</button>
+    <button onclick="openCart()">🛒 Cart <span id="count">0</span></button>
+  </div>
+</header>
+
+<main class="page">
+<section id="userPanel" class="panel active">
+  <div class="hero"><h1>Hot & Fresh Food Delivered Fast</h1><p>Order from multiple shops in one simple website.</p><div class="offer">🚚 Free Delivery Above ₹299</div></div>
+  <h2 class="section-title">🏪 Other Shops</h2>
+  <div class="shop-list" id="shopList"></div>
+  <div class="categories">
+    <button class="active" onclick="setCategory('food',this)">🍔 Food</button>
+    <button onclick="setCategory('grocery',this)">🛒 Grocery</button>
+    <button onclick="setCategory('pharmacy',this)">💊 Pharmacy</button>
+    <button onclick="setCategory('sweet',this)">🍰 Sweet</button>
+  </div>
+  <h2 class="section-title" id="title">Food Menu</h2>
+  <div class="products" id="products"></div>
+</section>
+
+<section id="adminPanel" class="panel">
+  <h1 class="section-title">⚙ Admin Panel</h1>
+  <div class="admin-grid">
+    <div class="stat"><span>Total Shops</span><strong id="statShops">0</strong></div>
+    <div class="stat"><span>Total Products</span><strong id="statProducts">0</strong></div>
+    <div class="stat"><span>Total Orders</span><strong id="statOrders">0</strong></div>
+    <div class="stat"><span>Total Sales</span><strong id="statSales">₹0</strong></div>
+  </div>
+  <div class="toolbar"><input id="shopSearch" placeholder="Search shop..."><button class="primary" onclick="openShopModal()">+ Add Shop</button></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Shop</th><th>Category</th><th>Status</th><th>Products</th><th>Action</th></tr></thead><tbody id="shopTable"></tbody></table></div>
+  <div class="admin-section"><h2>➕ Add Product</h2>
+    <div class="two">
+      <div><label>Product Name</label><input id="pName" placeholder="e.g. Paneer Roll"></div>
+      <div><label>Price</label><input id="pPrice" type="number" placeholder="99"></div>
+      <div><label>Category</label><select id="pCat"><option value="food">Food</option><option value="grocery">Grocery</option><option value="pharmacy">Pharmacy</option><option value="sweet">Sweet</option></select></div>
+      <div><label>Shop</label><select id="pShop"></select></div>
+      <div><label>Image URL</label><input id="pImg" placeholder="https://..."></div>
+    </div>
+    <button class="primary" onclick="addProduct()">Add Product</button>
+  </div>
+</section>
+
+<section id="officePanel" class="panel">
+  <h1 class="section-title">📊 Back Office</h1>
+  <div class="toolbar"><input id="orderSearch" placeholder="Search order / customer..."><select id="orderFilter" onchange="renderOrders()"><option value="all">All Orders</option><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="delivered">Delivered</option><option value="cancel">Cancelled</option></select></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Update</th></tr></thead><tbody id="orders"></tbody></table></div>
+  <div class="two">
+    <div class="admin-section"><h2>📦 Recent Activity</h2><div class="mini-list" id="activity"></div></div>
+    <div class="admin-section"><h2>🏪 Shop Performance</h2><div class="mini-list" id="performance"></div></div>
+  </div>
+</section>
+</main>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart" id="cart">
+  <div class="cart-head"><h2>🛒 Your Cart</h2><button class="close" onclick="closeCart()">✕</button></div>
+  <div id="cartItems"></div>
+  <div class="bill"><div><span>Subtotal</span><b id="sub">₹0</b></div><div><span>Delivery</span><b id="del">₹0</b></div><div class="total"><span>Total</span><b id="grand">₹0</b></div></div>
+  <div class="form"><h3>📍 Delivery Details</h3><input id="name" placeholder="Full Name"><input id="mobile" maxlength="10" placeholder="10 digit mobile number"><textarea id="address" rows="3" placeholder="Complete delivery address"></textarea><select id="pay"><option value="UPI">UPI Payment</option><option value="COD">Cash on Delivery</option></select><button class="checkout" onclick="placeOrder()">Place Order & WhatsApp</button><p class="note">For live payments, connect a secure payment gateway. This demo does not verify UPI payments automatically.</p></div>
+</aside>
+
+<div class="modal" id="shopModal">
+ <div class="modal-box">
+  <div class="modal-head"><h2>Add New Shop</h2><button class="close" onclick="closeShopModal()">✕</button></div>
+  <input id="sName" placeholder="Shop name">
+  <input id="sCategory" placeholder="Shop category / description">
+  <input id="sLogo" placeholder="Logo image URL">
+  <button class="primary" onclick="addShop()">Save Shop</button>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const WA="917020388441", FREE=299, DELIVERY=50;
+const defaultShops=[
+ {id:1,name:"SHREE A2B Food",category:"Food",logo:"https://i.pinimg.com/736x/b9/38/82/b938824b3c9a15c177edeabe0518a4cd.jpg",active:true},
+ {id:2,name:"A2B Grocery",category:"Grocery & Daily Needs",logo:"https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=300&auto=format&fit=crop",active:true},
+ {id:3,name:"A2B Pharmacy",category:"Health & Wellness",logo:"https://images.unsplash.com/photo-1580281658628-72fbb26f7685?q=80&w=300&auto=format&fit=crop",active:true},
+ {id:4,name:"A2B Sweets",category:"Fresh Sweets",logo:"https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=300&auto=format&fit=crop",active:true}
+];
+const products=[
+{id:1,name:"Veg Combo",price:99,category:"food",shop:1,img:"https://i.pinimg.com/736x/f7/fc/e2/f7fce228459fddf4e3d549e292773291.jpg"},
+{id:2,name:"Non Veg Combo",price:120,category:"food",shop:1,img:"https://i.pinimg.com/736x/16/8b/df/168bdf676a1254c1c1b0a182da603945.jpg"},
+{id:3,name:"A2B Combo",price:140,category:"food",shop:1,img:"https://i.pinimg.com/1200x/bf/9d/61/bf9d6148fc9068d1c5a3f723b4b76e60.jpg"},
+{id:4,name:"Veg Roll",price:25,category:"food",shop:1,img:"https://i.pinimg.com/1200x/42/e2/b5/42e2b524c01b8c69d52b4dd1da7f53ad.jpg"},
+{id:5,name:"Chicken Roll",price:50,category:"food",shop:1,img:"https://i.pinimg.com/736x/60/7e/b2/607eb272e2c7806bb4803625d04ea607.jpg"},
+{id:6,name:"Veg Momos",price:40,category:"food",shop:1,img:"https://i.pinimg.com/736x/7d/33/a3/7d33a300db7d513ccfa9494fe291bcea.jpg"},
+{id:7,name:"Chicken Momos",price:60,category:"food",shop:1,img:"https://i.pinimg.com/736x/b9/de/8a/b9de8a7912180d2c33a384503a788c13.jpg"},
+{id:8,name:"Chicken Biryani",price:99,category:"food",shop:1,img:"https://i.pinimg.com/1200x/dc/77/0e/dc770e785e377f6fe31869a9cfa72735.jpg"},
+{id:101,name:"Rice 1 KG",price:70,category:"grocery",shop:2,img:"https://images.unsplash.com/photo-1586201375761-83865001e31c?q=80&w=800&auto=format&fit=crop"},
+{id:102,name:"Wheat Flour 1 KG",price:55,category:"grocery",shop:2,img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=800&auto=format&fit=crop"},
+{id:103,name:"Cooking Oil 1 Litre",price:130,category:"grocery",shop:2,img:"https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?q=80&w=800&auto=format&fit=crop"},
+{id:201,name:"First Aid Kit",price:150,category:"pharmacy",shop:3,img:"https://images.unsplash.com/photo-1603398938378-e54eab446dde?q=80&w=800&auto=format&fit=crop"},
+{id:202,name:"Digital Thermometer",price:180,category:"pharmacy",shop:3,img:"https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?q=80&w=800&auto=format&fit=crop"},
+{id:203,name:"Hand Sanitizer",price:60,category:"pharmacy",shop:3,img:"https://images.unsplash.com/photo-1584483766114-2cea6facdf57?q=80&w=800&auto=format&fit=crop"},
+{id:301,name:"Gulab Jamun",price:120,category:"sweet",shop:4,img:"https://images.unsplash.com/photo-1666190094762-3c9d3d7e8c2c?q=80&w=800&auto=format&fit=crop"},
+{id:302,name:"Rasgulla",price:120,category:"sweet",shop:4,img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=800&auto=format&fit=crop"},
+{id:303,name:"Jalebi",price:100,category:"sweet",shop:4,img:"https://images.unsplash.com/photo-1605196560544-1c3a0e2d7c8c?q=80&w=800&auto=format&fit=crop"},
+{id:304,name:"Kaju Katli",price:250,category:"sweet",shop:4,img:"https://images.unsplash.com/photo-1606312619070-d48b4c652a52?q=80&w=800&auto=format&fit=crop"}
+];
+let shops=JSON.parse(localStorage.a2bShops||"null")||defaultShops;
+let prods=JSON.parse(localStorage.a2bProducts||"null")||products;
+let orders=JSON.parse(localStorage.a2bOrders||"[]");
+let cart=JSON.parse(localStorage.a2bCart||"[]"),cat="food";
+
+function save(){localStorage.a2bShops=JSON.stringify(shops);localStorage.a2bProducts=JSON.stringify(prods);localStorage.a2bOrders=JSON.stringify(orders);localStorage.a2bCart=JSON.stringify(cart)}
+function toast(x){let t=document.getElementById("toast");t.textContent=x;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function switchPanel(p){document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));document.getElementById(p+"Panel").classList.add("active");document.querySelectorAll(".top-actions button").forEach(x=>x.classList.remove("active"));document.getElementById(p+"Btn").classList.add("active");if(p==="admin")renderAdmin();if(p==="office")renderOrders()}
+function setCategory(c,b){cat=c;document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("title").textContent=c[0].toUpperCase()+c.slice(1)+" Menu";renderProducts()}
+function renderShops(){document.getElementById("shopList").innerHTML=shops.filter(s=>s.active).map(s=>`<div class="shop"><img class="shop-logo" src="${s.logo}" onerror="this.src='https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=200&auto=format&fit=crop'"><div><h3>${s.name}</h3><p>${s.category}</p><button onclick="shopCategory(${s.id})">View Products</button></div></div>`).join("")}
+function shopCategory(id){let s=shops.find(x=>x.id===id);let c=prods.find(x=>x.shop===id)?.category||"food";cat=c;document.querySelectorAll(".categories button").forEach(x=>x.classList.toggle("active",x.textContent.toLowerCase().includes(c)));document.getElementById("title").textContent=s.name;renderProducts();window.scrollTo({top:300,behavior:"smooth"})}
+function renderProducts(){let arr=prods.filter(p=>p.category===cat&&shops.some(s=>s.id===p.shop&&s.active));document.getElementById("products").innerHTML=arr.map(p=>{let q=cart.find(x=>x.id===p.id)?.qty||0;return `<div class="card"><div class="card-img"><span class="badge">AVAILABLE</span><img src="${p.img}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop'"></div><div class="card-body"><h3>${p.name}</h3><p class="desc">${shops.find(s=>s.id===p.shop)?.name||"Shop"} • Fresh & quality</p><div class="bottom"><span class="price">₹${p.price}</span>${q?`<div class="qty"><button onclick="changeQty(${p.id},-1)">−</button><b>${q}</b><button onclick="changeQty(${p.id},1)">+</button></div>`:`<button class="add" onclick="add(${p.id})">🛒 Add</button>`}</div></div></div>`}).join("")||"<div class='admin-section'>No products available.</div>"}
+function add(id){let p=prods.find(x=>x.id===id),x=cart.find(x=>x.id===id);x?x.qty++:cart.push({...p,qty:1});save();renderProducts();renderCart();toast(p.name+" added")}
+function changeQty(id,n){let x=cart.find(x=>x.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(y=>y.id!==id);save();renderProducts();renderCart()}
+function totals(){let sub=cart.reduce((a,x)=>a+x.price*x.qty,0);return{sub,del:sub?sub<FREE?DELIVERY:0:0,total:sub+(sub?sub<FREE?DELIVERY:0:0)}}
+function renderCart(){let t=totals();document.getElementById("count").textContent=cart.reduce((a,x)=>a+x.qty,0);document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><div><b>${x.name}</b><div class="note">₹${x.price} × ${x.qty}</div></div><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button><b>${x.qty}</b><button onclick="changeQty(${x.id},1)">+</button></div></div>`).join(""):"<div class='admin-section'>🛒 Cart is empty.</div>";document.getElementById("sub").textContent="₹"+t.sub;document.getElementById("del").textContent=t.del?"₹"+t.del:"FREE";document.getElementById("grand").textContent="₹"+t.total}
+function openCart(){document.getElementById("cart").classList.add("open");document.getElementById("overlay").classList.add("show")}
+function closeCart(){document.getElementById("cart").classList.remove("open");document.getElementById("overlay").classList.remove("show")}
+function placeOrder(){if(!cart.length)return toast("Cart is empty");let name=document.getElementById("name").value.trim(),mobile=document.getElementById("mobile").value.replace(/\D/g,""),address=document.getElementById("address").value.trim(),pay=document.getElementById("pay").value;if(!name||!/^\d{10}$/.test(mobile)||!address)return toast("Please fill all details");let t=totals(),id="A2B-"+Date.now().toString().slice(-6);orders.unshift({id,name,mobile,address,pay,total:t.total,status:"pending",items:cart.map(x=>({name:x.name,qty:x.qty})),time:new Date().toLocaleString("en-IN")});save();let msg=`*SHREE A2B ORDER*%0AOrder: ${id}%0AName: ${encodeURIComponent(name)}%0AMobile: ${mobile}%0AAddress: ${encodeURIComponent(address)}%0APayment: ${pay}%0ATotal: ₹${t.total}%0A%0AItems:%0A`+cart.map(x=>encodeURIComponent(x.name)+" x "+x.qty).join("%0A");window.open(`https://wa.me/${WA}?text=${msg}`,"_blank");cart=[];save();renderCart();renderProducts();closeCart();toast("Order created successfully")}
+function renderAdmin(){document.getElementById("statShops").textContent=shops.length;document.getElementById("statProducts").textContent=prods.length;document.getElementById("statOrders").textContent=orders.length;document.getElementById("statSales").textContent="₹"+orders.reduce((a,o)=>a+o.total,0);let q=(document.getElementById("shopSearch")?.value||"").toLowerCase();document.getElementById("shopTable").innerHTML=shops.filter(s=>s.name.toLowerCase().includes(q)).map(s=>`<tr><td><b>${s.name}</b></td><td>${s.category}</td><td><span class="status">${s.active?"ACTIVE":"OFF"}</span></td><td>${prods.filter(p=>p.shop===s.id).length}</td><td><button class="primary" onclick="toggleShop(${s.id})">Toggle</button></td></tr>`).join("");document.getElementById("pShop").innerHTML=shops.map(s=>`<option value="${s.id}">${s.name}</option>`).join("")}
+function toggleShop(id){let s=shops.find(x=>x.id===id);s.active=!s.active;save();renderAdmin();renderShops();renderProducts()}
+function openShopModal(){document.getElementById("shopModal").classList.add("show")}
+function closeShopModal(){document.getElementById("shopModal").classList.remove("show")}
+function addShop(){let name=document.getElementById("sName").value.trim(),category=document.getElementById("sCategory").value.trim()||"New Shop",logo=document.getElementById("sLogo").value.trim()||"https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=300&auto=format&fit=crop";if(!name)return toast("Enter shop name");shops.push({id:Date.now(),name,category,logo,active:true});save();closeShopModal();renderAdmin();renderShops();toast("Shop added")}
+function addProduct(){let name=document.getElementById("pName").value.trim(),price=Number(document.getElementById("pPrice").value),category=document.getElementById("pCat").value,shop=Number(document.getElementById("pShop").value),img=document.getElementById("pImg").value.trim()||"https://images.unsplash.com/photo-1546069901-ba9599a7e63c?q=80&w=800&auto=format&fit=crop";if(!name||!price)return toast("Enter product name and price");prods.push({id:Date.now(),name,price,category,shop,img});save();renderAdmin();renderProducts();toast("Product added")}
+function renderOrders(){let q=(document.getElementById("orderSearch")?.value||"").toLowerCase(),f=document.getElementById("orderFilter")?.value||"all",arr=orders.filter(o=>(f==="all"||o.status===f)&&((o.id+" "+o.name+" "+o.mobile).toLowerCase().includes(q)));document.getElementById("orders").innerHTML=arr.map(o=>`<tr><td><b>${o.id}</b><br><small>${o.time}</small></td><td>${o.name}<br>${o.mobile}</td><td>${o.items.map(i=>i.name+" × "+i.qty).join(", ")}</td><td><b>₹${o.total}</b></td><td>${o.pay}</td><td><span class="status ${o.status==='pending'?'pending':o.status==='cancel'?'cancel':''}">${o.status.toUpperCase()}</span></td><td><select onchange="updateOrder('${o.id}',this.value)"><option>${o.status}</option><option value="confirmed">confirmed</option><option value="delivered">delivered</option><option value="cancel">cancel</option><option value="pending">pending</option></select></td></tr>`).join("")||"<tr><td colspan='7'>No orders found.</td></tr>";document.getElementById("activity").innerHTML=orders.slice(0,5).map(o=>`<div class="mini"><span>${o.id} • ${o.name}</span><b>₹${o.total}</b></div>`).join("")||"<div class='mini'>No activity</div>";document.getElementById("performance").innerHTML=shops.map(s=>{let total=orders.reduce((a,o)=>a+o.items.filter(i=>prods.find(p=>p.name===i.name)?.shop===s.id).reduce((z,i)=>z+i.qty*(prods.find(p=>p.name===i.name)?.price||0),0),0);return `<div class="mini"><span>${s.name}</span><b>₹${total}</b></div>`}).join("")}
+function updateOrder(id,status){let o=orders.find(x=>x.id===id);if(o)o.status=status;save();renderOrders();toast("Order updated")}
+document.getElementById("shopSearch").addEventListener("input",renderAdmin);
+document.getElementById("orderSearch").addEventListener("input",renderOrders);
+renderShops();renderProducts();renderCart();
+</script>
+</body>
+</html>
